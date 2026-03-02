@@ -3,7 +3,6 @@
 class ProductoController {
 
     private $gestor;
-
     public function __construct($gestor) {
         $this->gestor = $gestor;
     }
@@ -20,7 +19,7 @@ class ProductoController {
             $precio = $_POST['precio'];
             $electrica = $_POST['electrica'];
 
-            $producto = new Bici($id, $nombre, $precio, $electrica);
+            $producto = new Bici($nombre, $precio, $electrica, $id=0);
             $this->gestor->agregar($producto);
 
             header("Location: index.php");

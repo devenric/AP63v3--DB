@@ -1,6 +1,6 @@
 {
 "host":"db",
-"db":"productos",
+"db":"productos2",
 "username":"root",
 "password":"test"
 }

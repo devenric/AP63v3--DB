@@ -3,7 +3,7 @@
 class Bici extends Producto{
     private $electrica;
 
-    function __construct($id, $nombre, $precio, $electrica){
+    function __construct( $nombre, $precio, $electrica,$id){
         parent::__construct($id, $nombre, $precio);
         $this->electrica=$electrica;
     }
