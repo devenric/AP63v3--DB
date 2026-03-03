@@ -8,7 +8,7 @@ class Connection{
     function makeConnection(){
         try{
             if(!file_exists($this->archivo)){
-                throw new Exception("Arvhivo de configuración no encontrado");
+                throw new Exception("Archivo de configuración no encontrado");
             }
         $jsonConfig = file_get_contents($this->archivo);
         $array = json_decode($jsonConfig, true);
