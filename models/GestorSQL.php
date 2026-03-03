@@ -15,12 +15,6 @@ public function listar(){
     return $listado;
 }
 
- public function agregar(Bici $bici):bool{
-        $nombre=$bici->getNombre();
-        $precio=$bici->getPrecio();
-        $electrica=$bici->getElectrica();
-        $querySQL = "INSERT INTO bici (nombre, precio, electrica) VALUES ('{$nombre}',{$precio}, {$electrica})";
-        return $this->conexion->exec($querySQL);} 
 // public function editar(){
     
 // }
@@ -35,9 +29,9 @@ public function agregar(Bici $bici){
     try{
         $querySQL = "INSERT INTO bici (nombre, precio, electrica) VALUES (:nombre, :precio, :electrica)";
         $resultado = $this->conexion->prepare($querySQL);
-        $resultado->bindValue(':nombre', $bici->getNombre);
-        $resultado->bindValue(':precio', $bici->getPrecio);
-        $resultado->bindValue(':electrica', $bici->getElectrica);
+        $resultado->bindValue(':nombre', $bici->getNombre());
+        $resultado->bindValue(':precio', $bici->getPrecio());
+        $resultado->bindValue(':electrica', $bici->getElectrica());
         return $resultado->execute();
     }
     catch(PDOException $e){
